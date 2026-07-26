@@ -1,0 +1,119 @@
+/* ================================
+   Conteneur principal de la section Contact
+================================ */
+.contact-section {
+  padding: 60px;
+  background-color: #0a0e14;
+  color: #ffffff;
+  text-align: center;
+}
+
+.contact-eyebrow {
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.contact-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.contact-text {
+  font-size: 15px;
+  color: #9ca3af;
+  max-width: 480px;
+  margin: 0 auto 36px auto;
+  line-height: 1.6;
+}
+
+/* ================================
+   Formulaire
+================================ */
+.contact-form {
+  max-width: 480px;
+  margin: 0 auto;
+  text-align: left;      /* les labels et champs restent alignés à gauche */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contact-label {
+  font-size: 13px;
+  color: #c9d1d9;
+  font-weight: 600;
+}
+
+/* Style commun aux champs texte/email et à la zone de texte */
+.contact-input,
+.contact-textarea {
+  background-color: #161b22;
+  border: 1px solid #2d333b;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #ffffff;
+  font-family: inherit;   /* utilise la même police que le reste du site (Inter) */
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.contact-input::placeholder,
+.contact-textarea::placeholder {
+  color: #6b7280;
+}
+
+/* Bordure verte quand on clique dans un champ (focus) */
+.contact-input:focus,
+.contact-textarea:focus {
+  border-color: #34d399;
+}
+
+.contact-textarea {
+  resize: vertical;   /* l'utilisateur peut agrandir la zone verticalement, pas horizontalement */
+}
+
+.contact-submit {
+  background-color: #10b981;
+  color: #0a0e14;
+  border: none;
+  padding: 14px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.contact-submit:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
+.contact-success {
+  color: #34d399;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  margin: 0;
+}
+
+/* ================================
+   Responsive : mobile
+================================ */
+@media (max-width: 1024px) {
+  .contact-section {
+    padding: 40px 24px;
+  }
+}

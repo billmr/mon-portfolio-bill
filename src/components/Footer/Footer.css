@@ -1,0 +1,15 @@
+/* ================================
+   Pied de page
+================================ */
+.footer {
+  background-color: #0a0e14;
+  padding: 24px;
+  text-align: center;
+  border-top: 1px solid #21262d;   /* fine ligne de séparation avec la section au-dessus */
+}
+
+.footer-text {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0;
+}

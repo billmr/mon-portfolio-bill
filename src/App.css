@@ -1,0 +1,11 @@
+/* ================================
+   Styles globaux de l'application
+================================ */
+/* Ce fichier est volontairement vide pour l'instant.
+   On y mettra plus tard les styles qui concernent TOUTE la page
+   (par exemple l'arrière-plan général du site, ou des règles
+   partagées entre plusieurs sections).
+
+   Les styles propres à un composant (Navbar, Hero, etc.) restent
+   dans leur propre fichier CSS, à côté du composant concerné —
+   c'est ce qu'on a fait avec Navbar.css. */

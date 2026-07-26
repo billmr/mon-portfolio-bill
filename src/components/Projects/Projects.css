@@ -1,0 +1,138 @@
+/* ================================
+   Conteneur principal de la section Projects
+================================ */
+.projects-section {
+  padding: 60px;
+  background-color: #0a0e14;
+  color: #ffffff;
+  text-align: center;
+}
+
+.projects-eyebrow {
+  color: #34d399;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.projects-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;         /* fixé en dur pour éviter le même bug que sur Hero/About */
+  margin-bottom: 40px;
+}
+
+/* ================================
+   Grille des 3 cartes
+================================ */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ================================
+   Une carte projet
+================================ */
+.project-card {
+  background-color: #161b22;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+/* Image placeholder : un simple bloc coloré en attendant de vraies captures d'écran */
+.project-image {
+  height: 180px;
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+/* Trois couleurs différentes pour varier visuellement les 3 cartes,
+   comme sur la capture de référence (violet, clair, sombre) */
+.project-image--purple {
+  background: linear-gradient(135deg, #6d28d9, #4c1d95);
+}
+
+.project-image--light {
+  background: linear-gradient(135deg, #e5e7eb, #9ca3af);
+}
+
+.project-image--dark {
+  background: linear-gradient(135deg, #1f2937, #0f172a);
+}
+
+.project-number {
+  background-color: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.project-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+}
+
+.project-description {
+  font-size: 14px;
+  color: #9ca3af;
+  line-height: 1.5;
+  margin: 0 0 16px 0;
+}
+
+.project-link {
+  font-size: 14px;
+  color: #34d399;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.project-link:hover {
+  text-decoration: underline;
+}
+
+/* ================================
+   Responsive : tablette et mobile
+================================ */
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .projects-section {
+    padding: 40px 24px;
+  }
+}
+/* ================================
+   Animations
+================================ */
+.project-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.project-image {
+  transition: transform 0.4s ease;
+  overflow: hidden;
+}
+
+.project-card:hover .project-image {
+  transform: scale(1.03);
+}
