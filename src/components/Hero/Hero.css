@@ -130,22 +130,13 @@
   animation: fadeInUp 0.7s ease-out 0.15s backwards;
 }
 
-.hero-photo-placeholder {
+.hero-photo {
   width: 220px;
   height: 220px;
-  background-color: #161b22;
-  border: 2px dashed #2d333b;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #6b7280;
-  font-size: 13px;
-  text-align: center;
-  padding: 12px;
-  box-sizing: border-box;
+  object-fit: cover;
+  border: 3px solid #34d399;
 }
-
 .hero-code-card {
   margin-top: 24px;
   background-color: #0d1117;

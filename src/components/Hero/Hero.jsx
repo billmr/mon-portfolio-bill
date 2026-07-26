@@ -1,3 +1,6 @@
+// Import de la photo de profil (fichier local dans src/assets/images/)
+import profileImg from "../../assets/images/profile.jpg";
+
 // ============================
 // Import des styles du composant Hero
 // ============================
@@ -9,6 +12,7 @@ import "./Hero.css";
 // "Si" = icônes de la famille "Simple Icons" (logos de marques/technos)
 import { SiHtml5, SiJavascript, SiReact, SiNodedotjs, SiGit } from "react-icons/si";
 import { TbBrandCss3 } from "react-icons/tb";
+
 // ============================
 // Composant Hero
 // ============================
@@ -51,7 +55,7 @@ function Hero() {
         <p className="hero-tech-label">TECHNOLOGIES QUE J'UTILISE</p>
         <div className="hero-tech-list">
           <span className="hero-tech-icon"><SiHtml5 color="#E34F26" /></span>
-         <span className="hero-tech-icon"><TbBrandCss3 color="#1572B6" /></span>
+          <span className="hero-tech-icon"><TbBrandCss3 color="#1572B6" /></span>
           <span className="hero-tech-icon"><SiJavascript color="#F7DF1E" /></span>
           <span className="hero-tech-icon"><SiReact color="#61DAFB" /></span>
           <span className="hero-tech-icon"><SiNodedotjs color="#339933" /></span>
@@ -59,11 +63,13 @@ function Hero() {
         </div>
       </div>
 
-     <div className="hero-right">
+      <div className="hero-right">
 
-        <div className="hero-photo-placeholder">
-          Photo de profil
-        </div>
+        <img
+          src={profileImg}
+          alt="Photo de Bill, développeur web"
+          className="hero-photo"
+        />
 
         <div className="hero-code-card">
           <p className="hero-code-line">const developpeur = {"{"}</p>
