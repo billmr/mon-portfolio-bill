@@ -2,28 +2,24 @@
    Conteneur principal de la section Hero
 ================================ */
 .hero-section {
-  display: flex;                  /* colonne gauche et droite côte à côte */
-  justify-content: space-between; /* espace entre les deux colonnes */
-  align-items: center;            /* centre verticalement */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   gap: 40px;
   padding: 60px;
-  background-color: #0a0e14;      /* même fond sombre que la Navbar */
+  /* background-color retiré : le fond animé global (index.css) se voit à travers */
   color: #ffffff;
 }
 
-/* ================================
-   Colonne de gauche (textes)
-================================ */
 .hero-left {
   max-width: 560px;
   animation: fadeInUp 0.7s ease-out;
 }
 
-/* Badge "DÉVELOPPEUR WEB" */
 .hero-badge {
   display: inline-block;
-  background-color: #0f2e24;      /* vert très sombre */
-  color: #34d399;                 /* texte vert clair */
+  background-color: #0f2e24;
+  color: #34d399;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 1px;
@@ -32,7 +28,6 @@
   margin-bottom: 20px;
 }
 
-/* Titre principal */
 .hero-title {
   font-size: 44px;
   font-weight: 700;
@@ -41,12 +36,10 @@
   color: #ffffff;
 }
 
-/* Couleur d'accent utilisée sur certains mots */
 .hero-highlight {
   color: #34d399;
 }
 
-/* Sous-titre (2e ligne, plus grande que la description) */
 .hero-subtitle {
   font-size: 24px;
   font-weight: 500;
@@ -54,17 +47,13 @@
   margin-bottom: 20px;
 }
 
-/* Paragraphe de description */
 .hero-description {
   font-size: 15px;
-  color: #9ca3af;                 /* gris clair, moins voyant que le blanc */
+  color: #9ca3af;
   line-height: 1.6;
   margin-bottom: 32px;
 }
 
-/* ================================
-   Boutons
-================================ */
 .hero-buttons {
   display: flex;
   gap: 16px;
@@ -82,7 +71,7 @@
 
 .hero-btn:hover {
   opacity: 0.85;
-  transform: translateY(-2px);   /* le bouton "monte" légèrement au survol */
+  transform: translateY(-2px);
 }
 
 .hero-btn--primary {
@@ -93,12 +82,9 @@
 .hero-btn--secondary {
   background-color: transparent;
   color: #ffffff;
-  border: 1px solid #2d333b;       /* bordure grise discrète */
+  border: 1px solid #2d333b;
 }
 
-/* ================================
-   Technologies utilisées
-================================ */
 .hero-tech-label {
   font-size: 12px;
   color: #6b7280;
@@ -108,7 +94,7 @@
 
 .hero-tech-list {
   display: flex;
-  flex-wrap: wrap;                 /* passe à la ligne si pas assez de place */
+  flex-wrap: wrap;
   gap: 12px;
 }
 
@@ -120,7 +106,6 @@
   border-radius: 6px;
 }
 
-/* Icônes des technologies (react-icons) */
 .hero-tech-icon {
   background-color: #161b22;
   border-radius: 8px;
@@ -128,7 +113,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;   /* contrôle la taille des icônes react-icons */
+  font-size: 22px;
   transition: transform 0.2s ease;
 }
 
@@ -136,9 +121,6 @@
   transform: translateY(-3px);
 }
 
-/* ================================
-   Colonne de droite (visuel)
-================================ */
 .hero-right {
   position: relative;
   flex-shrink: 0;
@@ -147,13 +129,13 @@
   align-items: center;
   animation: fadeInUp 0.7s ease-out 0.15s backwards;
 }
-/* Placeholder de la photo de profil : petit cercle, sans halo derrière */
+
 .hero-photo-placeholder {
   width: 220px;
   height: 220px;
   background-color: #161b22;
   border: 2px dashed #2d333b;
-  border-radius: 50%;   /* forme parfaitement ronde */
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -164,7 +146,6 @@
   box-sizing: border-box;
 }
 
-/* Petit bloc de code décoratif, affiché sous la photo (plus de chevauchement) */
 .hero-code-card {
   margin-top: 24px;
   background-color: #0d1117;
@@ -179,12 +160,9 @@
 
 .hero-code-line {
   margin: 0 0 4px 0;
-  white-space: pre;                /* respecte les espaces (&nbsp;) pour l'indentation */
+  white-space: pre;
 }
 
-/* ================================
-   Animation d'apparition (Hero)
-================================ */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -196,12 +174,9 @@
   }
 }
 
-/* ================================
-   Responsive : tablette et mobile
-================================ */
 @media (max-width: 1024px) {
   .hero-section {
-    flex-direction: column;         /* empile les deux colonnes */
+    flex-direction: column;
     text-align: center;
     padding: 40px 24px;
   }
@@ -212,12 +187,5 @@
 
   .hero-tech-list {
     justify-content: center;
-  }
-
-  .hero-code-card {
-    position: static;               /* enlève le chevauchement sur mobile */
-    margin-top: 20px;
-    width: 100%;
-    box-sizing: border-box;
   }
 }

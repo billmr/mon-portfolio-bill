@@ -2,14 +2,17 @@
    Conteneur principal de la navbar
 ================================ */
 .navbar {
-  display: flex;                     /* aligne logo, liens et bouton sur une seule ligne */
-  align-items: center;               /* centre verticalement les éléments */
-  justify-content: space-between;    /* pousse logo / liens / bouton chacun à leur extrémité */
-  padding: 20px 60px;                /* espace intérieur : 20px haut-bas, 60px gauche-droite */
-  background-color: #0a0e14;         /* fond très sombre, proche du noir (comme la capture) */
-  position: sticky;                  /* la navbar "colle" en haut même quand on scrolle */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  position: sticky;
   top: 0;
-  z-index: 100;                      /* reste au-dessus du contenu qui défile en dessous */
+  z-index: 100;
+  background-color: rgba(10, 14, 20, 0.6);          /* semi-transparent, laisse voir le fond animé derrière */
+  backdrop-filter: blur(16px) saturate(160%);         /* effet "vitre dépolie" (liquid glass) */
+  -webkit-backdrop-filter: blur(16px) saturate(160%); /* version nécessaire pour Safari */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ================================
@@ -17,38 +20,57 @@
 ================================ */
 .navbar__logo {
   font-size: 20px;
-  font-weight: 700;   /* texte en gras */
-  color: #ffffff;     /* "BILL" en blanc */
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .navbar__logo-tag {
-  color: #34d399;     /* vert : couleur d'accent utilisée dans tout le site */
+  color: #34d399;
   margin-left: 4px;
+  transition: transform 0.3s ease;
+}
+
+.navbar__logo:hover .navbar__logo-tag {
+  transform: rotate(8deg) scale(1.15);
 }
 
 /* ================================
-   Liste des liens
+   Liste des liens + pastille liquide
 ================================ */
 .navbar__links {
-  display: flex;        /* les <li> s'affichent en ligne, pas les uns sous les autres */
-  gap: 32px;             /* espace entre chaque lien */
-  list-style: none;      /* enlève les puces par défaut d'une liste <ul> */
+  position: relative;   /* nécessaire pour positionner la pastille liquide dedans */
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+/* Pastille qui glisse en douceur derrière le lien actif */
+.navbar__pill {
+  position: absolute;
+  top: -6px;
+  height: 32px;
+  background: rgba(52, 211, 153, 0.15);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  border-radius: 20px;
+  transition: left 0.4s cubic-bezier(0.4, 0, 0.2, 1), width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
 }
 
 .navbar__link {
-  color: #c9d1d9;              /* gris clair, moins voyant que le blanc pur */
-  text-decoration: none;       /* enlève le soulignement automatique des liens */
+  position: relative;   /* pour que le texte reste au-dessus de la pastille */
+  z-index: 1;
+  color: #c9d1d9;
+  text-decoration: none;
   font-size: 15px;
   padding-bottom: 4px;
-  border-bottom: 2px solid transparent;  /* réservé pour l'état actif, invisible par défaut */
-  transition: color 0.2s ease;           /* animation douce du changement de couleur */
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease;
 }
 
 .navbar__link:hover {
-  color: #ffffff;   /* devient blanc au survol */
+  color: #ffffff;
 }
 
-/* Lien actif (page/section courante) : texte blanc + trait vert en dessous */
 .navbar__link--active {
   color: #ffffff;
   border-bottom-color: #34d399;
@@ -59,7 +81,7 @@
 ================================ */
 .navbar__cta {
   background-color: #10b981;
-  color: #0a0e14;               /* texte foncé pour contraster sur le fond vert */
+  color: #0a0e14;
   padding: 10px 20px;
   border-radius: 8px;
   font-weight: 600;
@@ -69,7 +91,7 @@
 }
 
 .navbar__cta:hover {
-  background-color: #34d399;    /* vert plus clair au survol */
+  background-color: #34d399;
 }
 
 /* ================================
@@ -77,24 +99,14 @@
 ================================ */
 @media (max-width: 768px) {
   .navbar {
-    flex-direction: column;   /* empile logo / liens / bouton verticalement */
+    flex-direction: column;
     gap: 16px;
     padding: 16px 20px;
   }
 
   .navbar__links {
-    flex-wrap: wrap;          /* les liens passent à la ligne si besoin */
+    flex-wrap: wrap;
     justify-content: center;
     gap: 12px 20px;
   }
-}
-/* ================================
-   Animations et transitions
-================================ */
-.navbar__logo-tag {
-  transition: transform 0.3s ease;
-}
-
-.navbar__logo:hover .navbar__logo-tag {
-  transform: rotate(8deg) scale(1.15);
 }

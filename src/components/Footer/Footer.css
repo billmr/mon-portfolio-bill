@@ -2,10 +2,10 @@
    Pied de page
 ================================ */
 .footer {
-  background-color: #0a0e14;
+  /* background-color retiré : fond animé global visible à travers */
   padding: 24px;
   text-align: center;
-  border-top: 1px solid #21262d;   /* fine ligne de séparation avec la section au-dessus */
+  border-top: 1px solid #21262d;
 }
 
 .footer-text {

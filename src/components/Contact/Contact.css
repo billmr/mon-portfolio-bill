@@ -3,7 +3,7 @@
 ================================ */
 .contact-section {
   padding: 60px;
-  background-color: #0a0e14;
+  /* background-color retiré : fond animé global visible à travers */
   color: #ffffff;
   text-align: center;
 }
@@ -31,13 +31,10 @@
   line-height: 1.6;
 }
 
-/* ================================
-   Formulaire
-================================ */
 .contact-form {
   max-width: 480px;
   margin: 0 auto;
-  text-align: left;      /* les labels et champs restent alignés à gauche */
+  text-align: left;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -55,7 +52,6 @@
   font-weight: 600;
 }
 
-/* Style commun aux champs texte/email et à la zone de texte */
 .contact-input,
 .contact-textarea {
   background-color: #161b22;
@@ -64,7 +60,7 @@
   padding: 12px 14px;
   font-size: 14px;
   color: #ffffff;
-  font-family: inherit;   /* utilise la même police que le reste du site (Inter) */
+  font-family: inherit;
   outline: none;
   transition: border-color 0.2s ease;
 }
@@ -74,14 +70,13 @@
   color: #6b7280;
 }
 
-/* Bordure verte quand on clique dans un champ (focus) */
 .contact-input:focus,
 .contact-textarea:focus {
   border-color: #34d399;
 }
 
 .contact-textarea {
-  resize: vertical;   /* l'utilisateur peut agrandir la zone verticalement, pas horizontalement */
+  resize: vertical;
 }
 
 .contact-submit {
@@ -109,9 +104,6 @@
   margin: 0;
 }
 
-/* ================================
-   Responsive : mobile
-================================ */
 @media (max-width: 1024px) {
   .contact-section {
     padding: 40px 24px;

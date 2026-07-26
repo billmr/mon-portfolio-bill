@@ -7,13 +7,10 @@
   align-items: center;
   gap: 60px;
   padding: 60px;
-  background-color: #0a0e14;
+  /* background-color retiré : fond animé global visible à travers */
   color: #ffffff;
 }
 
-/* ================================
-   Colonne de gauche
-================================ */
 .about-left {
   max-width: 480px;
 }
@@ -50,19 +47,17 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
 .about-btn:hover {
   opacity: 0.85;
+  transform: translateY(-2px);
 }
 
-/* ================================
-   Colonne de droite : grille de 4 cartes
-================================ */
 .about-stats {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);  /* 2 colonnes, 2 lignes */
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
   flex-shrink: 0;
 }
@@ -73,6 +68,12 @@
   padding: 20px;
   width: 160px;
   text-align: center;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.about-stat-card:hover {
+  transform: translateY(-4px);
+  background-color: #1c2129;
 }
 
 .about-stat-icon {
@@ -100,9 +101,6 @@
   margin: 0;
 }
 
-/* ================================
-   Responsive : tablette et mobile
-================================ */
 @media (max-width: 1024px) {
   .about-section {
     flex-direction: column;
@@ -113,23 +111,4 @@
   .about-stats {
     grid-template-columns: repeat(2, 1fr);
   }
-}
-/* ================================
-   Animations
-================================ */
-.about-stat-card {
-  transition: transform 0.25s ease, background-color 0.25s ease;
-}
-
-.about-stat-card:hover {
-  transform: translateY(-4px);
-  background-color: #1c2129;
-}
-
-.about-btn {
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.about-btn:hover {
-  transform: translateY(-2px);
 }

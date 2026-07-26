@@ -3,7 +3,7 @@
 ================================ */
 .projects-section {
   padding: 60px;
-  background-color: #0a0e14;
+  /* background-color retiré : fond animé global visible à travers */
   color: #ffffff;
   text-align: center;
 }
@@ -19,13 +19,10 @@
 .projects-title {
   font-size: 26px;
   font-weight: 700;
-  color: #ffffff;         /* fixé en dur pour éviter le même bug que sur Hero/About */
+  color: #ffffff;
   margin-bottom: 40px;
 }
 
-/* ================================
-   Grille des 3 cartes
-================================ */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -35,16 +32,18 @@
   text-align: left;
 }
 
-/* ================================
-   Une carte projet
-================================ */
 .project-card {
   background-color: #161b22;
   border-radius: 14px;
   padding: 16px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Image placeholder : un simple bloc coloré en attendant de vraies captures d'écran */
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
 .project-image {
   height: 180px;
   border-radius: 10px;
@@ -53,10 +52,14 @@
   padding: 12px;
   margin-bottom: 16px;
   box-sizing: border-box;
+  overflow: hidden;
+  transition: transform 0.4s ease;
 }
 
-/* Trois couleurs différentes pour varier visuellement les 3 cartes,
-   comme sur la capture de référence (violet, clair, sombre) */
+.project-card:hover .project-image {
+  transform: scale(1.03);
+}
+
 .project-image--purple {
   background: linear-gradient(135deg, #6d28d9, #4c1d95);
 }
@@ -103,9 +106,6 @@
   text-decoration: underline;
 }
 
-/* ================================
-   Responsive : tablette et mobile
-================================ */
 @media (max-width: 1024px) {
   .projects-grid {
     grid-template-columns: 1fr;
@@ -115,24 +115,4 @@
   .projects-section {
     padding: 40px 24px;
   }
-}
-/* ================================
-   Animations
-================================ */
-.project-card {
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
-}
-
-.project-image {
-  transition: transform 0.4s ease;
-  overflow: hidden;
-}
-
-.project-card:hover .project-image {
-  transform: scale(1.03);
 }

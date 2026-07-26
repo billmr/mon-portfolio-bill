@@ -3,7 +3,7 @@
 ================================ */
 .skills-section {
   padding: 60px;
-  background-color: #0a0e14;
+  /* background-color retiré : fond animé global visible à travers */
   color: #ffffff;
   text-align: center;
 }
@@ -16,58 +16,61 @@
   margin-bottom: 32px;
 }
 
-/* ================================
-   Grille des 3 colonnes
-================================ */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);  /* 3 colonnes de largeur égale */
+  grid-template-columns: repeat(3, 1fr);
   gap: 40px;
   max-width: 1000px;
-  margin: 0 auto;                          /* centre la grille sur la page */
-  text-align: left;                        /* le texte dans les colonnes reste aligné à gauche */
+  margin: 0 auto;
+  text-align: left;
 }
 
-/* ================================
-   Une compétence (libellé + barre)
-================================ */
 .skill-item {
   margin-bottom: 20px;
 }
 
 .skill-item-header {
   display: flex;
-  justify-content: space-between;  /* nom à gauche, pourcentage à droite */
+  justify-content: space-between;
   font-size: 14px;
   margin-bottom: 8px;
 }
 
-/* Piste grise vide de la barre */
 .skill-bar-track {
   width: 100%;
   height: 6px;
   background-color: #161b22;
   border-radius: 4px;
-  overflow: hidden;      /* empêche la barre verte de dépasser les coins arrondis */
+  overflow: hidden;
 }
 
-/* Barre verte remplie, sa largeur est définie en ligne dans le JSX (style={{ width: "..." }}) */
 .skill-bar-fill {
   height: 100%;
   background-color: #34d399;
   border-radius: 4px;
 }
 
-/* ================================
-   Responsive : tablette et mobile
-================================ */
 @media (max-width: 1024px) {
   .skills-grid {
-    grid-template-columns: 1fr;   /* passe à une seule colonne */
+    grid-template-columns: 1fr;
     gap: 24px;
   }
 
   .skills-section {
     padding: 40px 24px;
   }
+}
+
+/* ================================
+   Icônes à côté du nom de chaque compétence
+================================ */
+.skill-item-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.skill-icon {
+  font-size: 16px;
+  flex-shrink: 0;   /* empêche l'icône de se déformer si le nom est long */
 }

@@ -7,14 +7,11 @@
   align-items: flex-start;
   gap: 40px;
   padding: 60px;
-  background-color: #0d1117;   /* légèrement différent du reste pour marquer cette zone */
+  /* background-color retiré : fond animé global visible à travers */
   color: #ffffff;
   flex-wrap: wrap;
 }
 
-/* ================================
-   Colonne de gauche
-================================ */
 .testimonials-left {
   max-width: 320px;
 }
@@ -51,11 +48,14 @@
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* ================================
-   Carte témoignage (au centre)
-================================ */
+.testimonials-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+
 .testimonial-card {
   background-color: #161b22;
   border-radius: 14px;
@@ -82,7 +82,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background-color: #2d333b;   /* placeholder rond gris en attendant une vraie photo client */
+  background-color: #2d333b;
 }
 
 .testimonial-name {
@@ -97,9 +97,6 @@
   margin: 0;
 }
 
-/* ================================
-   Colonne de droite (réseaux sociaux)
-================================ */
 .testimonials-right {
   max-width: 200px;
 }
@@ -127,16 +124,14 @@
   color: #ffffff;
   font-size: 16px;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
 .social-icon:hover {
   background-color: #21262d;
+  transform: translateY(-3px);
 }
 
-/* ================================
-   Responsive : tablette et mobile
-================================ */
 @media (max-width: 1024px) {
   .testimonials-section {
     flex-direction: column;
@@ -148,23 +143,4 @@
   .testimonials-socials {
     justify-content: center;
   }
-}
-
-/* ================================
-   Animations
-================================ */
-.social-icon {
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.social-icon:hover {
-  transform: translateY(-3px);
-}
-
-.testimonials-btn {
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.testimonials-btn:hover {
-  transform: translateY(-2px);
 }
